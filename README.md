@@ -231,7 +231,7 @@ There's also `openqa-branchdb` which does the same as `openqa-renewdb` except th
 * A previously created fork is dropped and replaced by a new one.
 
 ### Migrating database to newer PostgreSQL version on openSUSE
-See [official documentation](https://open.qa/docs/#_migrating_postgresql_database_on_opensuse).
+See [official documentation](https://open.qa/docs/#migrating-postgresql-database-on-opensuse).
 
 ### Move PostgreSQL database to another drive
 ```
@@ -1177,6 +1177,7 @@ select id from scheduled_products where settings ->> 'GITHUB_SHA' = '37d3c48c4c1
 * `data -> 'foo'`: accesses a field keeping it JSON
 * `data ->> 'foo'`: accesses a field turning it into text
 * `CAST (data ->> 'foo' AS INTEGER)`: accesses a field turning it into a certain type
+* `CAST(result as TEXT) like '%plpgsql%'`: access the entire JSON column as text
 
 JSON-array length:
 
