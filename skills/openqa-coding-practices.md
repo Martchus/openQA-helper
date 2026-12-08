@@ -41,9 +41,6 @@ Follow these coding practices when writing code for openQA-related repositories.
 * Use template literals/strings instead of chaining `+` operations.
 
 # Permission errors
-Do not get hung up on permission errors. The following openQA tests are
-currently known to fail in a sandboxed environment:
-
-```
-t/40-script_openqa-clone-custom-git-refspec.t
-```
+Do not get hung up on permission errors as the AI agent is expected to run in a
+sandboxed environment. Report permission errors to the user so they can decide
+whether to give permission.
