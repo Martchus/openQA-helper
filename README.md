@@ -837,6 +837,18 @@ ssh  -L 8080:localhost:80 openqa.opensuse.org # locally
 xdg-open http://127.0.0.1:8080/munin
 ```
 
+### Use o3-llm server locally
+```
+ssh -L 8080:o3-llm:80 openqa.opensuse.org
+curl -H 'Host: o3-llm' http://localhost:8080/v1/chat/completions
+```
+
+Or add `127.0.0.1 o3-llm`  to `/etc/hosts` to use:
+```
+curl http://o3-llm:8080/v1/chat/completions
+LLM_API_URL=http://o3-llm:8080/v1/chat/completions LLM_MODEL=gemma-4-26B-A4B-it ./openqa-llm-investigate --dry --force <job>
+```
+
 ### Delete specific Minion jobs
 ```
 sudo -u geekotest /usr/share/openqa/script/openqa eval -V 'for (my ($jobs, $job) = app->minion->jobs({states => ["failed"], tasks => ["download_asset"]}); $job = $jobs->next;) { app->minion->job($job->{id})->remove }'
